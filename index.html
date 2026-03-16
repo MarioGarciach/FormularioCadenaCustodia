@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Forense: Escena Digital y Cadena de Custodia</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --secondary: #0ea5e9;
+            --bg-body: #f1f5f9;
+            --bg-card: rgba(255, 255, 255, 0.9);
+            --bg-card-border: rgba(255, 255, 255, 0.5);
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --danger: #ef4444;
+            --danger-hover: #dc2626;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --border: #e2e8f0;
+            --input-bg: #fff;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --shadow-glow: 0 0 20px rgba(79, 70, 229, 0.15);
+        }
+
+        [data-theme="dark"] {
+            --primary: #6366f1;
+            --primary-hover: #818cf8;
+            --secondary: #38bdf8;
+            --bg-body: #0f172a;
+            --bg-card: rgba(30, 41, 59, 0.7);
+            --bg-card-border: rgba(51, 65, 85, 0.5);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --input-bg: #1e293b;
+            --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            background-image:
+                radial-gradient(at 0% 0%, hsla(253, 16%, 7%, 0) 0, transparent 50%),
+                radial-gradient(at 50% 0%, hsla(225, 39%, 30%, 0.05) 0, transparent 50%),
+                radial-gradient(at 100% 0%, hsla(339, 49%, 30%, 0.05) 0, transparent 50%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Top Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            padding: 1.5rem;
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 1.5rem;
+            border: 1px solid var(--bg-card-border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-title-box h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .header-subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 400;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-radius: 9999px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            user-select: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+            color: white;
+            box-shadow: 0 4px 14px 0 rgba(79, 70, 229, 0.39);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            background: var(--border);
+        }
+
+        .btn-icon {
+            padding: 0.5rem;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-icon:hover {
+            background: var(--border);
+            transform: rotate(15deg);
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+        }
+
+        .btn-danger {
+            background: transparent;
+            color: var(--danger);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.5rem;
+        }
+
+        .btn-danger:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        /* Card Layout */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 1024px) {
+            .grid-2 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .card {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--bg-card-border);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-lg), var(--shadow-glow);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-main);
+        }
+
+        .badge {
+            background: rgba(79, 70, 229, 0.1);
+            color: var(--primary);
+            border: 1px solid rgba(79, 70, 229, 0.2);
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: rgba(56, 189, 248, 0.05);
+            border-left: 4px solid var(--secondary);
+            padding: 1.25rem;
+            border-radius: 0.5rem 1rem 1rem 0.5rem;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        .info-box strong {
+            color: var(--text-main);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-box ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .info-box li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+        }
+
+        .info-box li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        /* Forms */
+        h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+            color: var(--text-main);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+
+        @media (min-width: 640px) {
+            .form-row {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-left: 0.25rem;
+        }
+
+        .form-control {
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 0.75rem 1rem;
+            border-radius: 0.75rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            padding: 1rem;
+            background: rgba(15, 23, 42, 0.03);
+            border-radius: 0.75rem;
+            border: 1px solid var(--border);
+            margin-bottom: 1.25rem;
+        }
+
+        [data-theme="dark"] .checkbox-group {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            appearance: none;
+            width: 1.25rem;
+            height: 1.25rem;
+            border: 2px solid var(--border);
+            border-radius: 0.25rem;
+            background: var(--input-bg);
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s;
+        }
+
+        .checkbox-item input[type="checkbox"]:checked {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .checkbox-item input[type="checkbox"]:checked::after {
+            content: '✓';
+            position: absolute;
+            color: white;
+            font-size: 0.85rem;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .checkbox-item label {
+            font-size: 0.9rem;
+            color: var(--text-main);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        /* Tables */
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 1.5rem;
+            border-radius: 0.75rem;
+            border: 1px solid var(--border);
+            background: var(--input-bg);
+            box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.02);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            min-width: 600px;
+        }
+
+        th {
+            background: rgba(15, 23, 42, 0.02);
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 0.75rem;
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        [data-theme="dark"] th {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-main);
+            vertical-align: middle;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr {
+            transition: background-color 0.15s ease;
+        }
+
+        tbody tr:hover {
+            background: rgba(79, 70, 229, 0.05);
+        }
+
+        /* Hash Box */
+        .hash-box {
+            background: #0f172a;
+            color: #34d399;
+            font-family: 'Courier New', Courier, monospace;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            font-size: 0.85rem;
+            margin-top: 1.5rem;
+            border: 1px solid #1e293b;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+            word-break: break-all;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .hash-box-icon {
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .hash-box.invalid {
+            color: var(--danger);
+            border-color: rgba(239, 68, 68, 0.3);
+            background: rgba(239, 68, 68, 0.05);
+        }
+
+        .hash-box.pending {
+            color: var(--warning);
+            border-color: rgba(245, 158, 11, 0.3);
+            background: rgba(245, 158, 11, 0.05);
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: var(--border);
+            margin: 2rem 0;
+        }
+
+        footer {
+            margin-top: 3rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .toast-container {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            z-index: 50;
+        }
+
+        .toast {
+            background: var(--bg-card);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--bg-card-border);
+            color: var(--text-main);
+            padding: 1rem 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transform: translateX(120%);
+            transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast-success {
+            border-left: 4px solid var(--success);
+        }
+
+        .toast-error {
+            border-left: 4px solid var(--danger);
+        }
+
+        .toast-info {
+            border-left: 4px solid var(--primary);
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                color: black;
+                padding: 0;
+            }
+
+            .header {
+                box-shadow: none;
+                border: none;
+                padding: 0;
+                margin-bottom: 2rem;
+                background: transparent;
+            }
+
+            .header-actions {
+                display: none;
+            }
+
+            .grid-2 {
+                display: block;
+            }
+
+            .card {
+                box-shadow: none;
+                border: 1px solid #ccc;
+                break-inside: avoid;
+                padding: 1.5rem;
+                margin-bottom: 2rem;
+            }
+
+            .btn,
+            .toast-container,
+            .delete-btn,
+            .no-print {
+                display: none !important;
+            }
+
+            body.print-section-preserv #section-custody {
+                display: none !important;
+            }
+
+            body.print-section-custody #section-preserv {
+                display: none !important;
+            }
+
+            .table-wrapper {
+                border: none;
+                box-shadow: none;
+            }
+
+            th {
+                background: #f3f4f6 !important;
+                color: black;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            td {
+                border-bottom: 1px solid #ccc;
+                color: black;
+            }
+
+            .info-box {
+                background: transparent;
+                border: 1px solid #ccc;
+                color: black;
+            }
+
+            .info-box strong {
+                color: black;
+            }
+
+            .hash-box {
+                background: #f8fafc;
+                color: #000;
+                border: 1px solid #ccc;
+            }
+
+            input,
+            select,
+            textarea {
+                border: none;
+                border-bottom: 1px solid #ccc;
+                padding: 0.25rem 0;
+                background: transparent;
+                color: black;
+            }
+
+            .checkbox-group {
+                background: transparent;
+                border: none;
+                padding: 0;
+            }
+
+            .badge {
+                border: 1px solid #000;
+                color: #000;
+                background: transparent;
+            }
+        }
+
+        /* Tooltip */
+        [data-tooltip]:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            font-size: 0.75rem;
+            border-radius: 0.25rem;
+            bottom: 120%;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .relative {
+            position: relative;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        .delay-1 {
+            animation-delay: 0.1s;
+        }
+
+        .delay-2 {
+            animation-delay: 0.2s;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <header class="header animate-fade-in">
+            <div class="header-title-box">
+                <h1>
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary)">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        <line x1="11" y1="8" x2="11" y2="14"></line>
+                        <line x1="8" y1="11" x2="14" y2="11"></line>
+                    </svg>
+                    Laboratorio Forense Digital
+                </h1>
+                <div class="header-subtitle">Preservación de escena y Cadena de custodia (RFC 3227 / ISO 27037)</div>
+            </div>
+
+            <div class="header-actions">
+                <button class="btn-icon relative" id="themeToggle" data-tooltip="Modo Oscuro">
+                    <svg id="moonIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sunIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+                <button class="btn-icon relative" id="exportBtn" data-tooltip="Exportar JSON" onclick="exportData()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                </button>
+                <button class="btn btn-outline" onclick="window.print()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                        <rect x="6" y="14" width="12" height="8"></rect>
+                    </svg>
+                    Imprimir Informe
+                </button>
+            </div>
+        </header>
+
+        <div class="grid-2">
+            <!-- SECCIÓN 1: PRESERVACIÓN ESCENA DIGITAL -->
+            <div id="section-preserv" class="card animate-fade-in delay-1">
+                <div class="card-header">
+                    <h2>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            style="color: var(--primary)">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                        Preservación escena digital
+                    </h2>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <span class="badge">Volátil</span>
+                        <button type="button" class="btn btn-outline btn-sm no-print"
+                            onclick="printSection('section-preserv')" title="Imprimir solo esta sección"
+                            style="padding: 0.25rem 0.5rem; display: flex; align-items: center; gap: 0.25rem;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2">
+                                </path>
+                                <rect x="6" y="14" width="12" height="8"></rect>
+                            </svg>
+                            <span style="font-size: 0.75rem;">Imp. Registro</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <strong>📌 Acciones críticas recomendadas:</strong>
+                    <ul>
+                        <li>Desconexión física o lógica de redes (Aislamiento).</li>
+                        <li>Documentación fotográfica de pantalla y conexiones físicas.</li>
+                        <li>Preservar evidencia en RAM antes de apagar.</li>
+                        <li>Evitar apagar el equipo bruscamente o usarlo para otras tareas.</li>
+                    </ul>
+                </div>
+
+                <h3>🗓️ Registrar nueva acción</h3>
+                <form id="preservForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Fecha</label>
+                            <input type="date" id="fechaAccion" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Hora</label>
+                            <input type="time" id="horaAccion" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Acción realizada</label>
+                            <input type="text" id="accion" class="form-control" placeholder="Ej: Captura de RAM"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label>Herramienta utilizada</label>
+                            <input type="text" id="herramienta" class="form-control"
+                                placeholder="Ej: DumpIt, FTK Imager" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Técnico responsable</label>
+                            <input type="text" id="tecnico" class="form-control" value="Analista 01" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Observaciones (opcional)</label>
+                            <input type="text" id="observaciones" class="form-control"
+                                placeholder="Detalles de la operación...">
+                        </div>
+                    </div>
+                    <div style="margin-top: 1.5rem; display: flex; justify-content: flex-end;">
+                        <button type="submit" class="btn btn-primary">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Registrar Acción
+                        </button>
+                    </div>
+                </form>
+
+                <h3 style="margin-top: 2rem;">📋 Registro de acciones</h3>
+                <div class="table-wrapper">
+                    <table id="preservTable">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Hora</th>
+                                <th>Acción</th>
+                                <th>Herr.</th>
+                                <th>Técnico</th>
+                                <th>Obs.</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="preservTableBody">
+                            <!-- Data populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 2: CADENA DE CUSTODIA -->
+            <div id="section-custody" class="card animate-fade-in delay-2">
+                <div class="card-header">
+                    <h2>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            style="color: var(--secondary)">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                        Ficha de Cadena de Custodia
+                    </h2>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <span class="badge" id="displayEvidenciaId">EVD-001</span>
+                        <button type="button" class="btn btn-outline btn-sm no-print"
+                            onclick="printSection('section-custody')" title="Imprimir solo esta sección"
+                            style="padding: 0.25rem 0.5rem; display: flex; align-items: center; gap: 0.25rem;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2">
+                                </path>
+                                <rect x="6" y="14" width="12" height="8"></rect>
+                            </svg>
+                            <span style="font-size: 0.75rem;">Imp. Custodia</span>
+                        </button>
+                    </div>
+                </div>
+
+                <form id="evidenciaForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>ID Evidencia Único</label>
+                            <input type="text" id="evidenciaId" class="form-control" value="EVD-2026-USB01" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Ubicación de Recogida</label>
+                            <input type="text" id="ubicacion" class="form-control" value="Despacho 4, PC-04" required>
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1.25rem;">
+                        <label>Descripción detallada del soporte</label>
+                        <input type="text" id="descripcion" class="form-control"
+                            value="Pendrive Kingston 16GB, S/N: KSD-2345" required>
+                    </div>
+
+                    <label class="form-group"
+                        style="margin-bottom: 0.5rem; font-size: 0.85rem; font-weight: 500; color: var(--text-muted); margin-left: 0.25rem;">Medidas
+                        de Protección Física</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="bolsaCheck">
+                            <span>Bolsa Antiestática</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="cajaCheck">
+                            <span>Caja Sellada/Numerada</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="bloqueadorCheck">
+                            <span>Bloqueador Hardware</span>
+                        </label>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nº Precinto (Bolsa)</label>
+                            <input type="text" id="precinto" class="form-control" placeholder="Ej: P-12345">
+                        </div>
+                        <div class="form-group">
+                            <label>ID Caja Almacenamiento</label>
+                            <input type="text" id="cajaId" class="form-control" placeholder="Ej: CAJA-45">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Hash Lógico Original (SHA-256)</label>
+                            <input type="text" id="hashOriginal" class="form-control"
+                                value="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855">
+                        </div>
+                        <div class="form-group">
+                            <label>Hash Imagen Adquirida (SHA-256)</label>
+                            <input type="text" id="hashImagen" class="form-control"
+                                value="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855">
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 1.5rem; display: flex; justify-content: flex-end;">
+                        <button type="submit" class="btn btn-outline" id="btnGuardarEvidencia">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                                <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                                <polyline points="7 3 7 8 15 8"></polyline>
+                            </svg>
+                            Guardar Datos Evidencia
+                        </button>
+                    </div>
+                </form>
+
+                <div class="hash-box" id="hashStatusBox">
+                    <span class="hash-box-icon" id="hashStatusIcon">✅</span>
+                    <div id="hashStatusText">
+                        <strong>Integridad Verificada:</strong> Los valores hash garantizan que la evidencia digital no
+                        ha sido alterada desde su adquisición original, respetando el principio de inmutabilidad.
+                    </div>
+                </div>
+
+                <!-- Listado dinámico de evidencias guardadas -->
+                <div id="evidenciasList"></div>
+
+            </div>
+        </div>
+
+        <footer>
+            <div
+                style="display: flex; justify-content: center; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+                Gestión Segura de la Prueba Electrónica
+            </div>
+            Los datos se almacenan localmente (localStorage) en el equipo actual. Diseño optimizado para impresión
+            (Ctrl+P).
+            <br>
+            <button class="btn btn-outline btn-sm" style="margin-top: 1rem;" onclick="clearAllData()">⚠️ Borrar todos
+                los datos locales</button>
+        </footer>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // --- CONSTANTS ---
+        const STORAGE_PRESERV = 'forensic_preserv_log';
+        const STORAGE_CUSTODY = 'forensic_custody_v2';
+
+        // --- THEME MANAGEMENT ---
+        const themeToggle = document.getElementById('themeToggle');
+        const sunIcon = document.getElementById('sunIcon');
+        const moonIcon = document.getElementById('moonIcon');
+
+        function setTheme(isDark) {
+            document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+            sunIcon.style.display = isDark ? 'block' : 'none';
+            moonIcon.style.display = isDark ? 'none' : 'block';
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        }
+
+        const savedTheme = localStorage.getItem('theme');
+        const isDark = savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        setTheme(isDark);
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            setTheme(currentTheme !== 'dark');
+        });
+
+        // --- TOAST NOTIFICATIONS ---
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+
+            let icon = '';
+            if (type === 'success') icon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--success)"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>';
+            else if (type === 'error') icon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--danger)"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>';
+            else icon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--primary)"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>';
+
+            toast.innerHTML = `${icon} <span style="font-weight: 500">${message}</span>`;
+
+            container.appendChild(toast);
+
+            // Trigger animation
+            setTimeout(() => toast.classList.add('show'), 10);
+
+            // Remove after 3s
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // --- STATE MANAGEMENT ---
+        function getInitialState() {
+            let log = [];
+            try {
+                const savedLog = localStorage.getItem(STORAGE_PRESERV);
+                if (savedLog) {
+                    const parsed = JSON.parse(savedLog);
+                    if (Array.isArray(parsed)) log = parsed;
+                }
+            } catch (e) { console.error("Error loading preservLog", e); }
+
+            // New model: array of evidence objects
+            let evidencias = [];
+            try {
+                const savedCustody = localStorage.getItem(STORAGE_CUSTODY);
+                if (savedCustody) {
+                    const parsed = JSON.parse(savedCustody);
+                    if (Array.isArray(parsed)) evidencias = parsed;
+                }
+            } catch (e) { console.error("Error loading evidencias", e); }
+
+            return { log, evidencias };
+        }
+
+        const initialState = getInitialState();
+        let preservLog = initialState.log;
+        let evidencias = initialState.evidencias;
+
+        // Setup dates defaults to now
+        const now = new Date();
+        const todayStr = now.toISOString().split('T')[0];
+        if (document.getElementById('fechaAccion')) document.getElementById('fechaAccion').value = todayStr;
+        if (document.getElementById('horaAccion')) document.getElementById('horaAccion').value = now.toTimeString().slice(0, 5);
+
+        // --- PRESERVATION SECTION ---
+        const preservTbody = document.getElementById('preservTableBody');
+
+        function renderPreserv() {
+            preservTbody.innerHTML = '';
+            if (preservLog.length === 0) {
+                preservTbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--text-muted)">No hay registros guardados.</td></tr>';
+                return;
+            }
+
+            preservLog.forEach((entry, index) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${entry.fecha || ''}</td>
+                    <td>${entry.hora || ''}</td>
+                    <td style="font-weight:500;">${entry.accion || ''}</td>
+                    <td>${entry.herramienta || ''}</td>
+                    <td>${entry.tecnico || ''}</td>
+                    <td><span style="max-width: 150px; display:inline-block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${entry.observaciones || ''}">${entry.observaciones || '-'}</span></td>
+                    <td><button class="btn-icon btn-danger" style="width:28px; height:28px; padding:0; border-radius:0.25rem; float:right;" onclick="deletePreserv(${index})" title="Eliminar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button></td>
+                `;
+                preservTbody.appendChild(tr);
+            });
+        }
+
+        window.deletePreserv = function (idx) {
+            preservLog.splice(idx, 1);
+            localStorage.setItem(STORAGE_PRESERV, JSON.stringify(preservLog));
+            renderPreserv();
+            showToast('Registro eliminado', 'error');
+        }
+
+        document.getElementById('preservForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const actionFields = ['fechaAccion', 'horaAccion', 'accion', 'herramienta', 'tecnico', 'observaciones'];
+            const data = {};
+
+            actionFields.forEach(field => {
+                data[field.replace('Accion', '')] = document.getElementById(field).value.trim();
+            });
+
+            preservLog.push(data);
+            localStorage.setItem(STORAGE_PRESERV, JSON.stringify(preservLog));
+            renderPreserv();
+
+            document.getElementById('accion').value = '';
+            document.getElementById('observaciones').value = '';
+            showToast('Acción registrada correctamente');
+        });
+
+        // --- CUSTODY SECTION ---
+        function saveEvidencias() {
+            localStorage.setItem(STORAGE_CUSTODY, JSON.stringify(evidencias));
+        }
+
+        function renderTraspassTable(evIdx, tbodyEl) {
+            const ev = evidencias[evIdx];
+            tbodyEl.innerHTML = '';
+            if (!ev.traspasos || ev.traspasos.length === 0) {
+                tbodyEl.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-muted)">Sin traspasos registrados.</td></tr>';
+                return;
+            }
+            ev.traspasos.forEach((t, tIdx) => {
+                const parts = (t.fechaHora || '').split('T');
+                const fd = parts.length === 2 ? `${parts[0]} ${parts[1]}` : (t.fechaHora || '');
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${fd}</td>
+                    <td>${t.entregadoPor || ''}</td>
+                    <td>${t.recibidoPor || ''}</td>
+                    <td>${t.motivo || ''}</td>
+                    <td style="font-family:'Outfit',cursive;font-style:italic">${t.firma || ''}</td>
+                    <td><button class="btn-icon btn-danger no-print" style="width:28px;height:28px;padding:0;border-radius:.25rem;float:right" onclick="deleteTraspass(${evIdx},${tIdx})" title="Eliminar">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                    </button></td>`;
+                tbodyEl.appendChild(tr);
+            });
+        }
+
+        function renderEvidencias() {
+            const container = document.getElementById('evidenciasList');
+            container.innerHTML = '';
+            if (evidencias.length === 0) return;
+
+            evidencias.forEach((ev, evIdx) => {
+                const matchHash = ev.hashOriginal && ev.hashImagen &&
+                    ev.hashOriginal.trim().toLowerCase() === ev.hashImagen.trim().toLowerCase();
+                const hashIcon = !ev.hashOriginal || !ev.hashImagen ? 'ℹ️' : (matchHash ? '✅' : '❌');
+                const hashLabel = !ev.hashOriginal || !ev.hashImagen ? 'Pendiente' : (matchHash ? 'Integridad OK' : '⚠️ Alerta');
+                const hashColor = !ev.hashOriginal || !ev.hashImagen ? 'var(--warning)' : (matchHash ? 'var(--success)' : 'var(--danger)');
+
+                const medidas = [];
+                if (ev.medidas?.bolsa) medidas.push('Bolsa Antiestática');
+                if (ev.medidas?.caja) medidas.push('Caja Sellada');
+                if (ev.medidas?.bloqueador) medidas.push('Bloqueador HW');
+
+                const secId = `ev-sec-${evIdx}`;
+                const tbodyId = `ev-tbody-${evIdx}`;
+                const formId = `ev-form-${evIdx}`;
+
+                const div = document.createElement('div');
+                div.style.cssText = 'margin-top:1.5rem; border: 1px solid var(--border); border-radius: 1rem; overflow: hidden;';
+                div.innerHTML = `
+                    <div style="background: rgba(79,70,229,0.06); padding: 1rem 1.5rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.5rem;">
+                        <div>
+                            <span style="font-family:'Outfit',sans-serif; font-weight:700; font-size:1rem;">📄 ${ev.evidenciaId}</span>
+                            <span style="margin-left:1rem; font-size:0.8rem; color:var(--text-muted)">${ev.savedAt || ''}</span>
+                            <br><span style="font-size:0.85rem; color:var(--text-muted)">${ev.descripcion || ''} &mdash; ${ev.ubicacion || ''}</span>
+                        </div>
+                        <div style="display:flex;gap:.5rem;align-items:center;">
+                            <span style="font-size:0.85rem; color:${hashColor}; font-weight:600">${hashIcon} ${hashLabel}</span>
+                            <button type="button" class="btn btn-danger btn-sm no-print" onclick="deleteEvidencia(${evIdx})" title="Eliminar evidencia">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="${secId}" style="padding:1.25rem 1.5rem;">
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:.75rem; font-size:0.85rem; margin-bottom:1rem;">
+                            ${ev.precinto ? `<div><span style="color:var(--text-muted)">Precinto:</span> ${ev.precinto}</div>` : ''}
+                            ${ev.cajaId ? `<div><span style="color:var(--text-muted)">Caja:</span> ${ev.cajaId}</div>` : ''}
+                            ${medidas.length ? `<div style="grid-column:1/-1"><span style="color:var(--text-muted)">Medidas:</span> ${medidas.join(', ')}</div>` : ''}
+                            ${ev.hashOriginal ? `<div style="grid-column:1/-1; font-family:monospace; font-size:0.78rem; word-break:break-all;"><span style="color:var(--text-muted)">Hash Original:</span> ${ev.hashOriginal}</div>` : ''}
+                            ${ev.hashImagen ? `<div style="grid-column:1/-1; font-family:monospace; font-size:0.78rem; word-break:break-all;"><span style="color:var(--text-muted)">Hash Imagen:</span> ${ev.hashImagen}</div>` : ''}
+                        </div>
+                        <h3 style="font-size:1rem; margin-bottom:1rem;">🔗 Traspasos de Custodia</h3>
+                        <form id="${formId}" style="margin-bottom:1rem;" class="no-print">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Fecha y Hora</label>
+                                    <input type="datetime-local" class="form-control ev-fechaTraspaso" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Motivo</label>
+                                    <input type="text" class="form-control ev-motivo" placeholder="Ej: Análisis en laboratorio" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Entregado Por</label>
+                                    <input type="text" class="form-control ev-entregadoPor" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Recibido Por</label>
+                                    <input type="text" class="form-control ev-recibidoPor" required>
+                                </div>
+                            </div>
+                            <div class="form-group" style="margin-bottom:.75rem">
+                                <label>Firma / ID Electrónico</label>
+                                <input type="text" class="form-control ev-firma" placeholder="Nombre completo o ID certificado" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-sm">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                Añadir Traspaso
+                            </button>
+                        </form>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead><tr><th>Fecha/Hora</th><th>Entrega</th><th>Recibe</th><th>Motivo</th><th>Firma</th><th class="no-print"></th></tr></thead>
+                                <tbody id="${tbodyId}"></tbody>
+                            </table>
+                        </div>
+                    </div>`;
+
+                container.appendChild(div);
+
+                // Populate transfers table
+                renderTraspassTable(evIdx, div.querySelector(`#${tbodyId}`));
+
+                // Set default datetime for this form
+                const nowLocal = new Date();
+                nowLocal.setMinutes(nowLocal.getMinutes() - nowLocal.getTimezoneOffset());
+                div.querySelector('.ev-fechaTraspaso').value = nowLocal.toISOString().slice(0, 16);
+
+                // Attach submit handler for this evidence's transfer form
+                div.querySelector(`#${formId}`).addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const form = e.target;
+                    if (!evidencias[evIdx].traspasos) evidencias[evIdx].traspasos = [];
+                    const lastRecibido = form.querySelector('.ev-recibidoPor').value.trim();
+                    evidencias[evIdx].traspasos.push({
+                        fechaHora: form.querySelector('.ev-fechaTraspaso').value,
+                        entregadoPor: form.querySelector('.ev-entregadoPor').value.trim(),
+                        recibidoPor: lastRecibido,
+                        motivo: form.querySelector('.ev-motivo').value.trim(),
+                        firma: form.querySelector('.ev-firma').value.trim()
+                    });
+                    saveEvidencias();
+                    renderTraspassTable(evIdx, document.getElementById(tbodyId));
+                    form.querySelector('.ev-entregadoPor').value = lastRecibido;
+                    form.querySelector('.ev-recibidoPor').value = '';
+                    form.querySelector('.ev-motivo').value = '';
+                    form.querySelector('.ev-firma').value = '';
+                    showToast('Traspaso añadido');
+                });
+            });
+        }
+
+        window.deleteEvidencia = function (idx) {
+            if (!confirm('¿Eliminar esta evidencia y todos sus traspasos?')) return;
+            evidencias.splice(idx, 1);
+            saveEvidencias();
+            renderEvidencias();
+            showToast('Evidencia eliminada', 'error');
+        };
+
+        window.deleteTraspass = function (evIdx, tIdx) {
+            evidencias[evIdx].traspasos.splice(tIdx, 1);
+            saveEvidencias();
+            renderEvidencias();
+            showToast('Traspaso eliminado', 'error');
+        };
+
+        document.getElementById('evidenciaForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const now = new Date();
+            const savedAt = now.toLocaleDateString('es-ES') + ' ' + now.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+
+            const newEvidence = {
+                savedAt,
+                evidenciaId: document.getElementById('evidenciaId').value.trim(),
+                descripcion: document.getElementById('descripcion').value.trim(),
+                ubicacion: document.getElementById('ubicacion').value.trim(),
+                medidas: {
+                    bolsa: document.getElementById('bolsaCheck').checked,
+                    caja: document.getElementById('cajaCheck').checked,
+                    bloqueador: document.getElementById('bloqueadorCheck').checked
+                },
+                precinto: document.getElementById('precinto').value.trim(),
+                cajaId: document.getElementById('cajaId').value.trim(),
+                hashOriginal: document.getElementById('hashOriginal').value.trim(),
+                hashImagen: document.getElementById('hashImagen').value.trim(),
+                traspasos: []
+            };
+
+            evidencias.push(newEvidence);
+            saveEvidencias();
+            renderEvidencias();
+            checkHashes();
+
+            // Visual feedback on button
+            const btn = document.getElementById('btnGuardarEvidencia');
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Guardado';
+            btn.classList.add('btn-primary');
+            btn.classList.remove('btn-outline');
+            setTimeout(() => {
+                btn.innerHTML = originalHTML;
+                btn.classList.remove('btn-primary');
+                btn.classList.add('btn-outline');
+            }, 2000);
+
+            showToast(`Evidencia ${newEvidence.evidenciaId} guardada`);
+
+            // Scroll to the new evidence card
+            const list = document.getElementById('evidenciasList');
+            if (list.lastElementChild) list.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        function checkHashes() {
+            const h1 = (document.getElementById('hashOriginal').value || '').trim().toLowerCase();
+            const h2 = (document.getElementById('hashImagen').value || '').trim().toLowerCase();
+            const box = document.getElementById('hashStatusBox');
+            const icon = document.getElementById('hashStatusIcon');
+            const text = document.getElementById('hashStatusText');
+
+            box.className = 'hash-box'; // reset classes
+
+            if (!h1 || !h2) {
+                box.classList.add('pending');
+                icon.textContent = 'ℹ️';
+                text.innerHTML = '<strong>Pendiente de validación:</strong> Introduce ambos hashes para verificar la integridad.';
+            } else if (h1 === h2) {
+                icon.textContent = '✅';
+                text.innerHTML = '<strong>Integridad Verificada:</strong> Los valores hash garantizan que la evidencia digital no ha sido alterada desde su adquisición original, respetando el principio de inmutabilidad.';
+            } else {
+                box.classList.add('invalid');
+                icon.textContent = '❌';
+                text.innerHTML = '<strong>¡Alerta de Integridad!</strong> Los valores hash no coinciden. La evidencia digital puede haber sido alterada o adquirida incorrectamente.';
+            }
+        }
+
+        ['hashOriginal', 'hashImagen'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.addEventListener('input', checkHashes);
+        });
+
+        // Ejecutar comprobación inicial
+        setTimeout(checkHashes, 100);
+
+        // --- UTILS ---
+        window.printSection = function (sectionId) {
+            document.body.classList.add('print-' + sectionId);
+            window.print();
+        }
+
+        window.addEventListener('afterprint', () => {
+            document.body.classList.remove('print-section-preserv', 'print-section-custody');
+        });
+
+        window.exportData = function () {
+            const dataToExport = {
+                exportedAt: new Date().toISOString(),
+                preservationLog: preservLog,
+                chainOfCustody: evidencias
+            };
+
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(dataToExport, null, 2));
+            const downloadAnchorNode = document.createElement('a');
+            downloadAnchorNode.setAttribute("href", dataStr);
+            downloadAnchorNode.setAttribute("download", `forensic_report_${new Date().toISOString().slice(0,10)}.json`);
+            document.body.appendChild(downloadAnchorNode);
+            downloadAnchorNode.click();
+            downloadAnchorNode.remove();
+
+            showToast('Datos exportados a JSON', 'info');
+        }
+
+        window.clearAllData = function () {
+            if (confirm("⚠ ¡ATENCIÓN! ¿Estás seguro de que deseas borrar todos los datos locales? Esta acción no se puede deshacer.")) {
+                localStorage.removeItem(STORAGE_PRESERV);
+                localStorage.removeItem(STORAGE_CUSTODY);
+                location.reload();
+            }
+        }
+
+        // --- INIT ---
+        renderPreserv();
+        renderEvidencias();
+        setTimeout(checkHashes, 100);
+    </script>
+</body>
+
+</html>
